@@ -1,0 +1,14 @@
+node_modules
+**/.agents
+**/.claude
+**/.codex
+pnpm-lock.yaml
+source
+**/.next
+**/dist
+**/public
+**/next-env.d.ts
+*.md
+**/*.sql
+**/*.prisma
+**/*.toml

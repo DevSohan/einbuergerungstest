@@ -1,0 +1,40 @@
+# Keep application folders and the root files needed to build and deploy them.
+/*
+!/frontend/
+!/backend/
+!/packages/
+!/.gitignore
+!/.dockerignore
+!/.env.example
+!/.nvmrc
+!/.prettierignore
+!/.prettierrc.json
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+!/compose.yaml
+!/README.md
+
+# Private inputs and local tooling must stay out of GitHub.
+/source/
+/scripts/
+*.[zZ][iI][pP]
+*.md
+!README.md
+
+# Generated files, credentials, and local agent configuration.
+node_modules/
+.next/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+.agents/
+.claude/
+.codex/
+.pnpm-store/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.DS_Store

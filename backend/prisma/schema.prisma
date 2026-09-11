@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+}
+model UserProfile {
+  id           String @id
+  state        String?
+  examDate     String?
+  dailyTarget  Int @default(20)
+  translations Boolean @default(true)
+  createdAt    DateTime @default(now())
+  sessions     LearningSession[]
+  attempts     LearningAttempt[]
+  progress     QuestionProgress[]
+  stars        StarredQuestion[]
+  exams        ExamAttempt[]
+}
+model Catalog {
+  id        String @id
+  metadata  Json
+  questions Question[]
+}
+model Question {
+  id           String @id
+  catalogId    String
+  catalog      Catalog @relation(fields:[catalogId], references:[id])
+  scope        String
+  state        String?
+  number       Int
+  question     String
+  answers      String[]
+  correctIndex Int
+  image        String?
+  source       Json
+  translations QuestionTranslation[]
+  attempts     LearningAttempt[]
+  progress     QuestionProgress[]
+  stars        StarredQuestion[]
+  @@index([scope, state, number])
+}
+model QuestionTranslation {
+  questionId String
+  locale     String
+  question   String
+  answers    String[]
+  original   Question @relation(fields:[questionId], references:[id], onDelete:Cascade)
+  @@id([questionId, locale])
+}
+model LearningSession {
+  id          String @id @default(uuid())
+  userId      String
+  user        UserProfile @relation(fields:[userId], references:[id], onDelete:Cascade)
+  state       String
+  filter      String
+  scope       String
+  questionIds String[]
+  position    Int @default(0)
+  revision    Int @default(0)
+  cards       Json @default("{}")
+  updatedAt   DateTime @updatedAt
+  @@index([userId, updatedAt])
+}
+model LearningAttempt {
+  id         String @id
+  userId     String
+  user       UserProfile @relation(fields:[userId], references:[id], onDelete:Cascade)
+  questionId String
+  question   Question @relation(fields:[questionId], references:[id])
+  sessionId  String
+  selected   Int
+  correct    Boolean
+  createdAt  DateTime @default(now())
+  @@index([userId, createdAt])
+}
+model QuestionProgress {
+  userId     String
+  user       UserProfile @relation(fields:[userId], references:[id], onDelete:Cascade)
+  questionId String
+  question   Question @relation(fields:[questionId], references:[id])
+  attempts   Int @default(0)
+  correct    Int @default(0)
+  lastCorrect Boolean
+  @@id([userId, questionId])
+}
+model StarredQuestion {
+  userId     String
+  user       UserProfile @relation(fields:[userId], references:[id], onDelete:Cascade)
+  questionId String
+  question   Question @relation(fields:[questionId], references:[id])
+  @@id([userId, questionId])
+}
+model ExamAttempt {
+  id         String @id @default(uuid())
+  userId     String
+  user       UserProfile @relation(fields:[userId], references:[id], onDelete:Cascade)
+  state      String
+  startedAt  DateTime @default(now())
+  deadline   DateTime
+  finishedAt DateTime?
+  score      Int?
+  passed     Boolean?
+  items      ExamItem[]
+  @@index([userId, startedAt])
+}
+model ExamItem {
+  examId       String
+  exam         ExamAttempt @relation(fields:[examId], references:[id], onDelete:Cascade)
+  questionId   String
+  position     Int
+  snapshot     Json
+  correctIndex Int
+  selected     Int?
+  revision     Int @default(0)
+  @@id([examId, questionId])
+  @@unique([examId, position])
+}

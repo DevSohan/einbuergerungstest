@@ -1,0 +1,19 @@
+{
+  "name": "einbuergerungstest",
+  "private": true,
+  "packageManager": "pnpm@10.28.2",
+  "scripts": {
+    "dev": "pnpm --filter @ein/contracts build && pnpm --parallel --filter frontend --filter backend dev",
+    "build": "pnpm --filter @ein/contracts build && pnpm --filter backend build && pnpm --filter frontend build",
+    "typecheck": "pnpm --filter @ein/contracts build && pnpm -r typecheck",
+    "test": "pnpm --filter @ein/contracts build && pnpm --filter backend test && pnpm --filter frontend test",
+    "test:integration": "node scripts/test-postgres.mjs",
+    "lint": "prettier --check frontend backend/src backend/test packages/contracts/src scripts *.json *.yaml",
+    "format": "prettier --write frontend backend/src backend/test packages/contracts/src scripts *.json *.yaml",
+    "db:setup": "pnpm --filter backend db:deploy && pnpm --filter backend db:seed",
+    "assets": "node scripts/copy-images.mjs"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6"
+  }
+}
