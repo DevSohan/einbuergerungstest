@@ -40,7 +40,7 @@ Compose waits for PostgreSQL, applies migrations, imports the questions, and the
 
 The publishable Clerk key is a frontend build argument. Rebuild the frontend image when it changes. Secret keys and the backend URL are runtime configuration and are never exposed through a public Next.js environment variable. Database passwords embedded in a URL must be URL-encoded if they contain reserved characters.
 
-Clerk redirect settings live in root `.env` for Docker and `frontend/.env.local` for independent development. Set `NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up`, and both `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL` and `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` to `/dashboard`. Compose passes these public settings into the frontend build; after changing them, run `docker compose build frontend` and `docker compose up -d --no-deps frontend`. Docker does not read `frontend/.env.local`. Fallbacks apply when there is no requested return URL.
+Clerk redirect settings live in root `.env` for Docker and `frontend/.env.local` for independent development. Set `NEXT_PUBLIC_CLERK_SIGN_IN_URL=/sign-in`, `NEXT_PUBLIC_CLERK_SIGN_UP_URL=/sign-up`, and both `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL` and `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` to `/dashboard`. Compose passes these public settings into the frontend build; after changing them, run `docker compose build einbuergerungstest-frontend` and `docker compose up -d --no-deps einbuergerungstest-frontend`. Docker does not read `frontend/.env.local`. Fallbacks apply when there is no requested return URL.
 
 ## Run the applications independently
 

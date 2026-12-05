@@ -30,7 +30,7 @@ services:
         condition: service_healthy
     restart: 'no'
 
-  backend:
+  einbuergerungstest-backend:
     build:
       context: .
       dockerfile: backend/Dockerfile
@@ -58,7 +58,7 @@ services:
       retries: 5
     restart: unless-stopped
 
-  frontend:
+  einbuergerungstest-frontend:
     build:
       context: .
       dockerfile: frontend/Dockerfile
@@ -70,11 +70,11 @@ services:
         NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL: ${NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL:-/dashboard}
     environment:
       CLERK_SECRET_KEY: ${CLERK_SECRET_KEY}
-      BACKEND_URL: http://backend:3001
+      BACKEND_URL: http://einbuergerungstest-backend:3001
     ports:
       - '3000:3000'
     depends_on:
-      backend:
+      einbuergerungstest-backend:
         condition: service_healthy
     healthcheck:
       test:
